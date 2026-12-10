@@ -1,0 +1,6 @@
+* text=auto eol=lf
+
+# Preserve the archived experiment's byte-level config and code fingerprints.
+research/*.py -text
+research/config.json -text
+*.pdf binary
