@@ -26,12 +26,28 @@
 
 高低组差为未来日均收益标签的截面差。Rank IC、分组差和报告中的研究累计曲线用于衡量该历史样本的预测关联。原报告记载了停牌与退市回收覆盖、复权因子快照以及多重比较的限制。
 
+### 八个模型的特征集对照
+
+![两套 Qlib 特征在全 A 和最小市值 10% 池的八模型 Rank IC 对照](figures/model_rank_ic_comparison.png)
+
+每行连接同一模型在 Alpha158 和 Alpha360 下的结果，两个股票池使用相同横轴。若按高低组差排序，全 A 最高为 Alpha158 + LSTM（20.70 bp/日），最小市值 10% 池最高为 Alpha158 + GRU（12.38 bp/日）。 [主比较 CSV](results/published_summary_2_10d.csv)
+
+### 标签期限与十分组
+
+![全 A 的 Alpha360 GRU 和最小市值 10% 池的 Alpha158 Transformer 在四种期限的表现](figures/representative_horizon_metrics.png)
+
+全 A 的 Alpha360 + GRU 在未来 1 日至 2–20 日标签上的 Rank IC 由 0.0691 升至 0.1029，高低组差由 26.45 降至 16.72 bp/日。多日窗口取所含交易日的收益均值。 [四窗口 CSV](results/published_metrics_by_window.csv)
+
+![未来 2 至 10 个交易日日均标签下两个代表组合的 G1 到 G10 原始标签均值](figures/representative_decile_performance.png)
+
+全 A 的 Alpha360 + GRU 从 G1 的 −10.23 bp/日升至 G10 的 +10.22 bp/日。最小市值 10% 池的 Alpha158 + Transformer 从 +5.96 升至 +16.25 bp/日，中间组有局部起伏。图中为原始标签均值，逐组值取自原报告第 21、49 页，四舍五入可使端点差与上表相差 0.01 bp。 [十分组 CSV](results/published_representative_deciles_2_10d.csv)
+
 ## 文件与结果来源
 
 | 路径 | 内容 |
 | --- | --- |
 | [reports/](reports/) | 原始 68 页 PDF，含研究口径、逐因子图表和分组统计。 |
-| [results/](results/) | 从 PDF 表格提取的 32 行主比较，以及 128 行分窗口汇总。每行记录 PDF 页码，`icir_reported` 沿用报告字段，百分比列按表中百分数存储。 |
+| [results/](results/) | 从 PDF 表格提取的 32 行主比较、128 行分窗口汇总，以及两个代表模型的十分组。每行记录 PDF 页码，`icir_reported` 沿用报告字段，百分比列按表中百分数存储。 |
 | [research/](research/) | 行情张量与标签准备、Qlib 特征构建、八模型滚动训练、三种子预测集成、原实验配置、切分审计和合成数据测试。 |
 | [tools/extract_report_tables.py](tools/extract_report_tables.py) | 用 Poppler 的 `pdftotext` 重建 CSV，并逐项核对主表与分窗口表一致。 |
 
